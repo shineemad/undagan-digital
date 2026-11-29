@@ -79,9 +79,35 @@ Tema terang "Blush & Sage": latar gading dan merah muda pucat, judul dan tombol 
 
 Section Tanda Kasih (`#hadiah`) menampilkan rekening BCA dan Mandiri setelah tamu menekan "Lihat Rekening". Nomor dan nama pemilik ditulis langsung di `index.html`. Untuk mengganti rekening, ubah teks nomor, atribut `data-copy` (nomor yang disalin), dan `data-bank` pada kartu yang sama.
 
+## Konfirmasi kehadiran dan ucapan
+
+Form "Kehadiran" dan "Doa Restu" dikirim lewat WhatsApp tamu sendiri ke nomor 0813-4265-0527. Setelah tamu menekan "Kirim Konfirmasi" atau "Kirim Ucapan", WhatsApp terbuka dengan chat ke nomor itu dan pesan yang sudah terisi. Pesan baru sampai setelah tamu menekan Kirim di WhatsApp. Halaman menyebutkan hal ini di bawah tombol, di kartu "Terima kasih", dan lewat tombol "Buka WhatsApp lagi" jika WhatsApp sempat tertutup.
+
+Contoh pesan yang diterima:
+
+```
+*Konfirmasi Kehadiran*
+Resepsi Fakhriy & Nisa, Sabtu, 16 Januari 2027
+
+Nama: Bapak Andi
+Kehadiran: Hadir
+Jumlah: 2 orang
+```
+
+```
+*Ucapan & Doa Restu*
+untuk Fakhriy & Nisa
+
+Dari: Bapak Andi
+
+Semoga menjadi keluarga yang sakinah, mawaddah, warahmah.
+```
+
+Untuk mengganti nomor tujuan, ubah `waTo` di objek `EVENT` di `index.html`. Tulis dengan kode negara, tanpa tanda plus dan tanpa angka 0 di depan (contoh `6281342650527`). Nomor ini terlihat oleh siapa pun yang membuka kode halaman.
+
 ## Status
 
-Ini masih prototype. Form konfirmasi kehadiran, ucapan, dan tombol Aamiin belum tersimpan ke server; datanya hanya tampil di halaman selama halaman terbuka.
+Tidak ada server. RSVP dan ucapan hanya sampai lewat WhatsApp seperti di atas. Daftar ucapan di halaman tetap berisi dua ucapan contoh, dan ucapan yang dikirim tamu hanya tampil di HP tamu itu selama halaman terbuka. Jumlah Aamiin tidak disimpan.
 
 ## Kredit
 
