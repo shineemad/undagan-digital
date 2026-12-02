@@ -2,7 +2,7 @@
 
 Undangan digital resepsi pernikahan Muhammad Fakhriy Ismail, A.Md. dan Khoirunnisa Nova, S.M.
 
-- Resepsi: Sabtu, 16 Januari 2027, pukul 19.00 WITA sampai selesai
+- Resepsi: Selasa, 19 Januari 2027, pukul 19.00 WITA sampai selesai
 - Tempat: Gedung Haji Bate, Jl. Tumanurung Raya No. 3, Sungguminasa, Gowa
 
 ## Isi folder
@@ -87,7 +87,7 @@ Contoh pesan yang diterima:
 
 ```
 *Konfirmasi Kehadiran*
-Resepsi Fakhriy & Nisa, Sabtu, 16 Januari 2027
+Resepsi Fakhriy & Nisa, Selasa, 19 Januari 2027
 
 Nama: Bapak Andi
 Kehadiran: Hadir
