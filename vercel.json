@@ -4,14 +4,15 @@
     "api/undangan.js": { "includeFiles": "index.html" },
     "api/sampul.js": { "includeFiles": "{api/_sampul/**,foto/sampul.jpg}" }
   },
-  "rewrites": [
+  "routes": [
     {
-      "source": "/",
+      "src": "^/$",
       "has": [
         { "type": "query", "key": "to" },
         { "type": "header", "key": "user-agent", "value": ".*(WhatsApp|facebookexternalhit|Facebot|TelegramBot|Twitterbot|Slackbot|Discordbot|LinkedInBot|SkypeUriPreview|Pinterestbot|redditbot|Embedly|Iframely).*" }
       ],
-      "destination": "/api/undangan"
-    }
+      "dest": "/api/undangan"
+    },
+    { "handle": "filesystem" }
   ]
 }
