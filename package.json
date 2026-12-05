@@ -1,0 +1,9 @@
+{
+  "name": "undangan-fakhriy-nova",
+  "private": true,
+  "description": "Static wedding invitation. The only server code is the personalised link-preview cover in api/.",
+  "dependencies": {
+    "opentype.js": "1.3.4",
+    "sharp": "0.35.6"
+  }
+}

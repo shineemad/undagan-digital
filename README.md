@@ -11,20 +11,31 @@ Undangan digital resepsi pernikahan Muhammad Fakhriy Ismail, A.Md. dan Khoirunni
 index.html   Halaman undangan (HTML, CSS, dan JavaScript dalam satu file)
 favicon.svg  Ikon tab browser (monogram F/N)
 font/        Font yang di-host sendiri (woff2) beserta lisensinya
-foto/        Foto mempelai dan galeri (WebP, sudah dioptimalkan) dan og.jpg untuk pratinjau tautan
+foto/        Foto mempelai dan galeri (WebP, sudah dioptimalkan) dan sampul.jpg untuk pratinjau tautan
 musik/       Musik latar (MP3)
 video/       Video pembuka setelah "Buka Undangan" (MP4, tanpa suara)
+api/         Fungsi Vercel untuk sampul pratinjau tautan yang memuat nama tamu
+vercel.json  Aturan Vercel: pratinjau tautan ber-?to= diarahkan ke api/undangan.js
+package.json Dependensi fungsi api/ (sharp, opentype.js)
 ```
 
 ## Menjalankan
 
-Buka `index.html` langsung di browser, atau unggah seluruh folder ke hosting statis seperti GitHub Pages, Vercel, atau Netlify.
+Buka `index.html` langsung di browser, atau unggah seluruh folder ke Vercel. Halaman undangan sendiri statis dan bisa dibuka di hosting statis mana pun; hanya sampul pratinjau bernama tamu (folder `api/`) yang membutuhkan Vercel.
 
 Nama tamu bisa dipersonalisasi lewat parameter URL, misalnya `index.html?to=Nama%20Tamu`.
 
 ## Pratinjau tautan
 
-Saat tautan undangan dikirim lewat WhatsApp atau aplikasi lain, pratinjaunya memakai `foto/og.jpg` (1200×630): foto mempelai dalam bingkai lengkung, nama "Fakhriy dan Nisa", dan tanggal resepsi. Nama dan tanggal ada di tengah gambar, sehingga tetap terlihat saat WhatsApp memotongnya menjadi persegi. Judul dan keterangan pratinjau diatur di tag `og:title` dan `og:description` pada `index.html`.
+Saat tautan undangan dikirim lewat WhatsApp atau aplikasi lain, pratinjaunya menampilkan sampul undangan (1200×630). Isinya foto mempelai di depan tirai merah (sama dengan cover), "UNDANGAN RESEPSI PERNIKAHAN", "FAKHRIY dan NISA", tanggal resepsi, lalu "Kepada Yth." dan nama tamu. Semua isi penting ada di persegi tengah (x 285 sampai 915), sehingga tetap utuh saat WhatsApp di Android memotongnya menjadi thumbnail persegi. Di iPhone gambar tampil selebar balon chat.
+
+Nama tamu ikut tampil di sampul dan di keterangan pratinjau ("Kepada Yth. Nama Tamu. Selasa, 19 Januari 2027, ..."), cukup dengan mengirim tautan ber-`?to=`, misalnya `https://undangan-pernikahan-sable.vercel.app/?to=Bapak%20Andi`. Cara kerjanya:
+
+- `vercel.json` mengarahkan permintaan `/?to=...` dari crawler pratinjau (WhatsApp, Facebook/Instagram/Messenger, iMessage, Telegram, X, Slack, Discord, LinkedIn) ke `api/undangan.js`. Fungsi ini mengirim `index.html` yang sama, dengan tag `og:description`, `description`, `og:url`, `og:image`, dan `og:image:alt` dialamatkan ke tamu. Browser tamu tidak pernah melewati fungsi ini dan tetap memuat halaman statis.
+- `og:image` menunjuk ke `api/sampul.js?to=...`, yang menulis nama tamu di atas `api/_sampul/base.png` (sampul tanpa nama) dengan Cormorant Garamond 500, warna mawar tua, sama dengan nama tamu di cover. Nama digambar sebagai kurva vektor (opentype.js), lalu digabung dan disimpan sebagai JPEG sekitar 70 KB (sharp); WhatsApp membuang gambar di atas sekitar 300 KB. Nama panjang mengecil sampai 34 px, lalu dipecah menjadi dua baris. Karakter yang tidak ada di font (misalnya emoji) dilewati. Gambar disimpan CDN Vercel per nama.
+- Tautan tanpa `?to=` memakai `foto/sampul.jpg`, sampul yang sama dengan sapaan "Bapak/Ibu/Saudara/i". Jika pembuatan sampul bernama gagal, fungsi mengirim file ini.
+
+Membuat ulang sampul: desainnya halaman HTML 1200×630 yang dirender di Edge dua kali lebih besar lalu diperkecil, tanpa nama tamu, menjadi `api/_sampul/base.png`. Setelah base diganti, buat ulang `foto/sampul.jpg` dengan `node -e "require('./api/_lib/sampul').renderSampul('Bapak/Ibu/Saudara/i').then(b => require('fs').writeFileSync('foto/sampul.jpg', b))"` (setelah `npm install`), lalu naikkan `v=` di `og:image` pada `index.html` dan `SAMPUL_VERSION` di `api/undangan.js` agar WhatsApp mengambil gambar baru. `package-lock.json` sengaja tidak disimpan supaya Vercel memasang sharp untuk Linux, bukan versi Windows.
 
 Tag `og:url`, `og:image`, dan `link rel="canonical"` memakai alamat lengkap `https://undangan-pernikahan-sable.vercel.app/`. Alamat lama `undagan-pernikahan-sable.vercel.app` (tanpa huruf "n") masih bisa dibuka, tetapi Vercel mengalihkannya ke alamat tersebut, jadi bagikan alamat yang memakai "undangan". Jika undangan dipindah ke domain lain, ganti alamat di ketiga tag tersebut. WhatsApp menyimpan pratinjau lama selama beberapa waktu, jadi perubahan gambar mungkin baru terlihat setelah beberapa jam atau dengan tautan baru (misalnya menambahkan `?to=` nama tamu).
 
