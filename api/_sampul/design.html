@@ -1,0 +1,133 @@
+<!doctype html>
+<!-- Link-preview cover (sampul) without the guest's name; api/_lib/sampul.js writes the name at baseline y=551.
+     Rendered to api/_sampul/base.png at 2x and scaled down; see README "Pratinjau tautan". The name slot below is hidden
+     and only keeps the layout; remove visibility:hidden on #guest to preview a name in the browser. -->
+<html lang="id"><head><meta charset="utf-8"><style>
+@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:300 600;src:url(../../font/cormorantgaramond-normal-latin.woff2) format('woff2')}
+@font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:300 500;src:url(../../font/cormorantgaramond-italic-latin.woff2) format('woff2')}
+@font-face{font-family:'Pinyon Script';src:url(../../font/pinyonscript-normal-latin.woff2) format('woff2')}
+:root{--ivory:#FDF7F4;--rose:#7A2E3B;--ink2:#7A5A5E;--gold:#B08A55;--gold-s:#9A7444;--gold-t:#84603A}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1200px;height:630px;overflow:hidden}
+body{position:relative;background:radial-gradient(ellipse at 50% 46%,#fffaf7 0%,var(--ivory) 55%,#f6e2de 100%);font-family:'Cormorant Garamond',serif;color:#5A3A3F}
+.ph{position:absolute;left:330px;top:0;width:540px;height:372px;
+  -webkit-mask:linear-gradient(#000 48%,transparent 98%),linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);-webkit-mask-composite:source-in;
+  mask:linear-gradient(#000 48%,transparent 98%),linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-composite:intersect}
+.ph img{width:100%;height:100%;object-fit:cover;object-position:50% 37%;display:block}
+.cl{position:absolute;pointer-events:none}
+.vig{position:absolute;inset:0;background:radial-gradient(ellipse 34% 46% at 50% 74%,rgba(253,247,244,.95) 0%,rgba(253,247,244,.7) 55%,rgba(253,247,244,0) 100%)}
+.frame{position:absolute;inset:16px;border:1px solid #b08a5566}
+.frame::after{content:"";position:absolute;inset:6px;border:1px solid #b08a552a}
+.box{position:absolute;left:285px;width:630px;top:318px;text-align:center}
+.caps{font:500 15px/1.5 'Cormorant Garamond';letter-spacing:.32em;text-transform:uppercase;color:var(--gold-t)}
+.names{margin-top:6px;white-space:nowrap;line-height:1}
+.n{font:400 56px/1 'Cormorant Garamond';letter-spacing:.06em;color:var(--rose)}
+.a{font:400 52px/1 'Pinyon Script';color:var(--gold-s);margin:0 .28em 0 .16em}
+.date{margin-top:12px;font-size:17px;letter-spacing:.26em}
+.orn{display:block;width:120px;height:14px;margin:12px auto 0;color:var(--gold)}
+.kepada{margin-top:12px;font:italic 400 22px/1.2 'Cormorant Garamond';color:var(--ink2)}
+#guest{visibility:hidden;display:block;margin-top:4px;font:500 44px/1.15 'Cormorant Garamond';letter-spacing:.06em;color:var(--rose);white-space:nowrap}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <radialGradient id="rp" cx=".5" cy=".9" r=".9"><stop offset="0" stop-color="#c46a7a"/><stop offset=".55" stop-color="#e8a9ae"/><stop offset=".88" stop-color="#f6cdca"/><stop offset="1" stop-color="#fde9e6"/></radialGradient>
+    <radialGradient id="rp2" cx=".5" cy=".9" r=".9"><stop offset="0" stop-color="#b25566"/><stop offset=".6" stop-color="#dd8f99"/><stop offset="1" stop-color="#f3c3c3"/></radialGradient>
+    <radialGradient id="rshade" cx=".5" cy=".5" r=".5"><stop offset=".5" stop-color="#7a2e3b" stop-opacity="0"/><stop offset="1" stop-color="#7a2e3b" stop-opacity=".16"/></radialGradient>
+    <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b3cbae"/><stop offset="1" stop-color="#6f8c6c"/></linearGradient>
+    <symbol id="rose" viewBox="-50 -50 100 100">
+      <circle r="44" fill="#d98f9b"/>
+      <g stroke="#c98790" stroke-width=".8">
+        <ellipse cy="-20" rx="24" ry="27" fill="url(#rp)"/><ellipse cy="-20" rx="24" ry="27" fill="url(#rp)" transform="rotate(60)"/><ellipse cy="-20" rx="24" ry="27" fill="url(#rp)" transform="rotate(120)"/>
+        <ellipse cy="-20" rx="24" ry="27" fill="url(#rp)" transform="rotate(180)"/><ellipse cy="-20" rx="24" ry="27" fill="url(#rp)" transform="rotate(240)"/><ellipse cy="-20" rx="24" ry="27" fill="url(#rp)" transform="rotate(300)"/>
+        <ellipse cy="-13" rx="17" ry="20" fill="url(#rp)" transform="rotate(36)"/><ellipse cy="-13" rx="17" ry="20" fill="url(#rp)" transform="rotate(108)"/><ellipse cy="-13" rx="17" ry="20" fill="url(#rp)" transform="rotate(180)"/>
+        <ellipse cy="-13" rx="17" ry="20" fill="url(#rp)" transform="rotate(252)"/><ellipse cy="-13" rx="17" ry="20" fill="url(#rp)" transform="rotate(324)"/>
+        <ellipse cy="-7" rx="11" ry="13" fill="url(#rp2)" transform="rotate(10)"/><ellipse cy="-7" rx="11" ry="13" fill="url(#rp2)" transform="rotate(100)"/>
+        <ellipse cy="-7" rx="11" ry="13" fill="url(#rp2)" transform="rotate(190)"/><ellipse cy="-7" rx="11" ry="13" fill="url(#rp2)" transform="rotate(280)"/>
+      </g>
+      <path d="M-5-2C-6-9 5-10 6-3C7 3-1 6-3 2C-5-1-1-4 2-2" fill="none" stroke="#fdeeec" stroke-opacity=".6" stroke-width="1.2"/>
+      <circle r="46" fill="url(#rshade)"/>
+    </symbol>
+    <symbol id="rleaf" viewBox="0 -20 100 40"><path d="M0 0C20-18 62-22 100 0C62 14 22 14 0 0Z" fill="url(#lg)"/><path d="M4 0C36-3 66-3 94 0" stroke="#5e7d5b" stroke-width=".9" fill="none"/></symbol>
+    <symbol id="roses" viewBox="0 0 300 300">
+      <use href="#rleaf" x="0" y="-20" width="150" height="60" transform="translate(150 150) rotate(200)"/>
+      <use href="#rleaf" x="0" y="-20" width="140" height="56" transform="translate(150 150) rotate(-60)"/>
+      <use href="#rleaf" x="0" y="-20" width="130" height="52" transform="translate(150 150) rotate(30)"/>
+      <use href="#rleaf" x="0" y="-20" width="120" height="48" transform="translate(150 150) rotate(120)"/>
+      <use href="#rleaf" x="0" y="-20" width="100" height="40" transform="translate(150 150) rotate(-130)"/>
+      <use href="#rose" x="58" y="48" width="140" height="140"/>
+      <use href="#rose" x="150" y="128" width="112" height="112"/>
+      <use href="#rose" x="40" y="168" width="84" height="84"/>
+      <g fill="#e8a9ae" stroke="#c98790" stroke-width=".6"><ellipse cx="238" cy="70" rx="11" ry="15" transform="rotate(30 238 70)"/><ellipse cx="216" cy="44" rx="8" ry="11" transform="rotate(15 216 44)"/></g>
+      <g fill="#d07c89"><circle cx="30" cy="120" r="3.5"/><circle cx="22" cy="132" r="3"/><circle cx="36" cy="138" r="2.6"/><circle cx="262" cy="232" r="3.5"/><circle cx="272" cy="220" r="3"/><circle cx="120" cy="270" r="3"/></g>
+    </symbol>
+    <symbol id="lf" viewBox="-20 -20 40 40"><g fill="none" stroke="currentColor" stroke-width=".9"><ellipse cy="-9" rx="5.5" ry="9"/><ellipse cy="-9" rx="5.5" ry="9" transform="rotate(72)"/><ellipse cy="-9" rx="5.5" ry="9" transform="rotate(144)"/><ellipse cy="-9" rx="5.5" ry="9" transform="rotate(216)"/><ellipse cy="-9" rx="5.5" ry="9" transform="rotate(288)"/><circle r="3"/><path d="M0-3V-12M3 -1L10-6M-3-1L-10-6"/></g></symbol>
+    <symbol id="ll" viewBox="0 -8 40 16"><path d="M0 0C10-8 28-8 40 0C28 8 10 8 0 0ZM3 0H35" fill="none" stroke="currentColor" stroke-width=".9"/></symbol>
+    <symbol id="sprig" viewBox="0 0 160 420">
+      <g fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round">
+        <path d="M80 420C68 340 96 282 78 200C66 140 92 90 76 22"/>
+        <path d="M79 300C52 282 32 252 22 216"/><path d="M81 240C110 226 130 202 140 170"/><path d="M77 150C56 130 46 110 40 82"/><path d="M80 110C100 96 112 80 118 58"/>
+      </g>
+      <use href="#ll" x="0" y="-8" width="40" height="16" transform="translate(78 360) rotate(-140)"/>
+      <use href="#ll" x="0" y="-8" width="40" height="16" transform="translate(80 340) rotate(-30)"/>
+      <use href="#ll" x="0" y="-8" width="34" height="14" transform="translate(50 270) rotate(-160)"/>
+      <use href="#ll" x="0" y="-8" width="34" height="14" transform="translate(110 222) rotate(-20)"/>
+      <use href="#ll" x="0" y="-8" width="34" height="14" transform="translate(84 182) rotate(-10)"/>
+      <use href="#ll" x="0" y="-8" width="30" height="12" transform="translate(56 120) rotate(-150)"/>
+      <use href="#ll" x="0" y="-8" width="30" height="12" transform="translate(100 92) rotate(-40)"/>
+      <use href="#lf" x="2" y="196" width="40" height="40"/><use href="#lf" x="120" y="150" width="40" height="40"/>
+      <use href="#lf" x="22" y="62" width="36" height="36"/><use href="#lf" x="56" y="2" width="40" height="40"/>
+      <use href="#lf" x="104" y="42" width="28" height="28"/>
+    </symbol>
+    <symbol id="orn" viewBox="0 0 120 14"><g fill="none" stroke="currentColor" stroke-width=".9"><path d="M4 7H44M76 7H116"/><path d="M60 2C55 7 55 7 60 12C65 7 65 7 60 2Z"/><path d="M46 7C50 3 54 3 56 7C54 11 50 11 46 7ZM74 7C70 3 66 3 64 7C66 11 70 11 74 7Z"/></g><circle cx="60" cy="7" r="1.3" fill="currentColor"/></symbol>
+    <symbol id="ovalMono" viewBox="0 0 64 84">
+      <ellipse cx="32" cy="40" rx="28" ry="37" fill="none" stroke="currentColor" stroke-width="1.2"/>
+      <ellipse cx="32" cy="40" rx="24.5" ry="33.5" fill="none" stroke="currentColor" stroke-width=".6" opacity=".6"/>
+      <text x="25" y="38" text-anchor="middle" font-family="Cormorant Garamond" font-size="22" fill="currentColor">F</text>
+      <path d="M22 57L43 21" stroke="currentColor" stroke-width=".8"/>
+      <text x="40" y="58" text-anchor="middle" font-family="Cormorant Garamond" font-size="22" fill="currentColor">N</text>
+      <path d="M32 82C26 80 22 76 21 72C26 73 30 76 32 82C34 76 38 73 43 72C42 76 38 80 32 82Z" fill="currentColor" opacity=".85"/>
+    </symbol>
+    <symbol id="ovalRing" viewBox="0 0 84 110"><ellipse cx="42" cy="55" rx="38" ry="51" fill="none" stroke="currentColor" stroke-width="1.1"/><ellipse cx="42" cy="55" rx="33.5" ry="46.5" fill="none" stroke="currentColor" stroke-width=".6" opacity=".55"/><circle cx="42" cy="100" r="8.5" style="fill:var(--blush-bg)" stroke="currentColor" stroke-width=".6"/><use href="#lf" x="33" y="91" width="18" height="18"/></symbol>
+    <symbol id="badge" viewBox="0 0 120 170">
+      <ellipse cx="60" cy="85" rx="54" ry="80" fill="#fdf7f4cc" stroke="currentColor" stroke-width="1.1"/>
+      <ellipse cx="60" cy="85" rx="48" ry="73" fill="none" stroke="currentColor" stroke-width=".6" opacity=".6"/>
+      <path id="arcTop" d="M24 66A38 52 0 0 1 96 66" fill="none"/>
+      <text font-family="Cormorant Garamond" font-size="10.5" letter-spacing="3" fill="currentColor"><textPath href="#arcTop" startOffset="50%" text-anchor="middle">BARAKALLAH</textPath></text>
+      <g fill="none" stroke="currentColor" stroke-width=".9"><path d="M60 128C58 110 62 96 60 78"/><path d="M60 110C50 104 46 96 44 88M60 100C70 94 74 86 76 78"/></g>
+      <use href="#lf" x="48" y="56" width="24" height="24"/><use href="#lf" x="34" y="78" width="18" height="18"/><use href="#lf" x="68" y="68" width="18" height="18"/>
+      <text x="60" y="148" text-anchor="middle" font-family="Cormorant Garamond" font-style="italic" font-size="15" fill="currentColor">F &amp; N</text>
+    </symbol>
+    <!-- UI icons: Phosphor Icons (light weight), MIT License, https://phosphoricons.com -->
+    <symbol id="iPin" viewBox="0 0 256 256" fill="currentColor"><path d="M128,66a38,38,0,1,0,38,38A38,38,0,0,0,128,66Zm0,64a26,26,0,1,1,26-26A26,26,0,0,1,128,130Zm0-112a86.1,86.1,0,0,0-86,86c0,30.91,14.34,63.74,41.47,94.94a252.32,252.32,0,0,0,41.09,38,6,6,0,0,0,6.88,0,252.32,252.32,0,0,0,41.09-38c27.13-31.2,41.47-64,41.47-94.94A86.1,86.1,0,0,0,128,18Zm0,206.51C113,212.93,54,163.62,54,104a74,74,0,0,1,148,0C202,163.62,143,212.93,128,224.51Z"/></symbol>
+    <symbol id="iAkad" viewBox="0 0 256 256" fill="currentColor"><path d="M252.51,108.8,227,57.75a14,14,0,0,0-18.78-6.27L182.66,64.26,129.53,50.2a6.1,6.1,0,0,0-3.06,0L73.34,64.26,47.79,51.48A14,14,0,0,0,29,57.75L3.49,108.8a14,14,0,0,0,6.26,18.78L36.9,141.16l55.61,39.72a6,6,0,0,0,2,.94l64,16A6.08,6.08,0,0,0,160,198a6,6,0,0,0,4.24-1.76l55.31-55.31,26.7-13.35a14,14,0,0,0,6.26-18.78Zm-53,35.16-35.8-28.68a6,6,0,0,0-8,.45c-18.65,18.79-39.5,16.42-52.79,7.92a2,2,0,0,1-.94-1.5,1.9,1.9,0,0,1,.51-1.55L146.43,78h33.86l28.41,56.82ZM14.11,115.69a2,2,0,0,1,.11-1.52L39.74,63.11a2,2,0,0,1,1.8-1.1,2,2,0,0,1,.89.21l22.21,11.1L37.32,128l-22.21-11.1A2,2,0,0,1,14.11,115.69Zm144.05,69.67-59.6-14.9L47.66,134.1,76.84,75.75,128,62.21l14.8,3.92a5.92,5.92,0,0,0-3,1.57L94.1,112.05a14,14,0,0,0,2.39,21.72c20.22,12.92,44.75,10.49,63.8-5.89L191,152.5Zm83.73-69.67a2,2,0,0,1-1,1.16L218.68,128,191.36,73.32l22.21-11.1a2,2,0,0,1,1.53-.11,2,2,0,0,1,1.16,1l25.52,51.06A2,2,0,0,1,241.89,115.69Zm-112,101.76a6,6,0,0,1-7.27,4.37L80.89,211.39a5.88,5.88,0,0,1-2-.94L52.52,191.64a6,6,0,1,1,7-9.77L84.91,200l40.61,10.15A6,6,0,0,1,129.88,217.45Z"/></symbol>
+    <symbol id="iCheck" viewBox="0 0 256 256" fill="currentColor"><path d="M228.24,76.24l-128,128a6,6,0,0,1-8.48,0l-56-56a6,6,0,0,1,8.48-8.48L96,191.51,219.76,67.76a6,6,0,0,1,8.48,8.48Z"/></symbol>
+    <symbol id="iResepsi" viewBox="0 0 256 256" fill="currentColor"><path d="M74,88V40a6,6,0,0,1,12,0V88a6,6,0,0,1-12,0ZM214,40V224a6,6,0,0,1-12,0V174H152a6,6,0,0,1-6-6c0-4.41.68-108.25,59.64-133.51A6,6,0,0,1,214,40ZM202,50c-36.79,24.29-42.82,91.48-43.81,112H202ZM117.92,39a6,6,0,1,0-11.84,2L114,88.48a34,34,0,0,1-68,0L53.92,41a6,6,0,0,0-11.84-2l-8,48A6.61,6.61,0,0,0,34,88a46.06,46.06,0,0,0,40,45.6V224a6,6,0,0,0,12,0V133.6A46.06,46.06,0,0,0,126,88a6.61,6.61,0,0,0-.08-1Z"/></symbol>
+    <symbol id="iClock" viewBox="0 0 256 256" fill="currentColor"><path d="M128,26A102,102,0,1,0,230,128,102.12,102.12,0,0,0,128,26Zm0,192a90,90,0,1,1,90-90A90.1,90.1,0,0,1,128,218Zm62-90a6,6,0,0,1-6,6H128a6,6,0,0,1-6-6V72a6,6,0,0,1,12,0v50h50A6,6,0,0,1,190,128Z"/></symbol>
+    <symbol id="iCal" viewBox="0 0 256 256" fill="currentColor"><path d="M208,34H182V24a6,6,0,0,0-12,0V34H86V24a6,6,0,0,0-12,0V34H48A14,14,0,0,0,34,48V208a14,14,0,0,0,14,14H208a14,14,0,0,0,14-14V48A14,14,0,0,0,208,34ZM48,46H74V56a6,6,0,0,0,12,0V46h84V56a6,6,0,0,0,12,0V46h26a2,2,0,0,1,2,2V82H46V48A2,2,0,0,1,48,46ZM208,210H48a2,2,0,0,1-2-2V94H210V208A2,2,0,0,1,208,210Z"/></symbol>
+    <symbol id="iX" viewBox="0 0 256 256" fill="currentColor"><path d="M204.24,195.76a6,6,0,1,1-8.48,8.48L128,136.49,60.24,204.24a6,6,0,0,1-8.48-8.48L119.51,128,51.76,60.24a6,6,0,0,1,8.48-8.48L128,119.51l67.76-67.75a6,6,0,0,1,8.48,8.48L136.49,128Z"/></symbol>
+    <symbol id="iPrev" viewBox="0 0 256 256" fill="currentColor"><path d="M164.24,203.76a6,6,0,1,1-8.48,8.48l-80-80a6,6,0,0,1,0-8.48l80-80a6,6,0,0,1,8.48,8.48L88.49,128Z"/></symbol>
+    <symbol id="iNext" viewBox="0 0 256 256" fill="currentColor"><path d="M180.24,132.24l-80,80a6,6,0,0,1-8.48-8.48L167.51,128,91.76,52.24a6,6,0,0,1,8.48-8.48l80,80A6,6,0,0,1,180.24,132.24Z"/></symbol>
+    <symbol id="iPause" viewBox="0 0 256 256" fill="currentColor"><path d="M200,34H160a14,14,0,0,0-14,14V208a14,14,0,0,0,14,14h40a14,14,0,0,0,14-14V48A14,14,0,0,0,200,34Zm2,174a2,2,0,0,1-2,2H160a2,2,0,0,1-2-2V48a2,2,0,0,1,2-2h40a2,2,0,0,1,2,2ZM96,34H56A14,14,0,0,0,42,48V208a14,14,0,0,0,14,14H96a14,14,0,0,0,14-14V48A14,14,0,0,0,96,34Zm2,174a2,2,0,0,1-2,2H56a2,2,0,0,1-2-2V48a2,2,0,0,1,2-2H96a2,2,0,0,1,2,2Z"/></symbol>
+    <symbol id="iPlay" viewBox="0 0 256 256" fill="currentColor"><path d="M231.36,116.19,87.28,28.06a14,14,0,0,0-14.18-.27A13.69,13.69,0,0,0,66,39.87V216.13a13.69,13.69,0,0,0,7.1,12.08,14,14,0,0,0,14.18-.27l144.08-88.13a13.82,13.82,0,0,0,0-23.62Zm-6.26,13.38L81,217.7a2,2,0,0,1-2.06,0,1.78,1.78,0,0,1-1-1.61V39.87a1.78,1.78,0,0,1,1-1.61A2.06,2.06,0,0,1,80,38a2,2,0,0,1,1,.31L225.1,126.43a1.82,1.82,0,0,1,0,3.14Z"/></symbol>
+    <symbol id="iImages" viewBox="0 0 256 256" fill="currentColor"><path d="M208,34H80A14,14,0,0,0,66,48V66H48A14,14,0,0,0,34,80V208a14,14,0,0,0,14,14H176a14,14,0,0,0,14-14V190h18a14,14,0,0,0,14-14V48A14,14,0,0,0,208,34ZM78,48a2,2,0,0,1,2-2H208a2,2,0,0,1,2,2v74.2l-20.1-20.1a14,14,0,0,0-19.8,0L94.2,178H80a2,2,0,0,1-2-2ZM178,208a2,2,0,0,1-2,2H48a2,2,0,0,1-2-2V80a2,2,0,0,1,2-2H66v98a14,14,0,0,0,14,14h98Zm30-30H111.17l67.41-67.41a2,2,0,0,1,2.83,0L210,139.17V176A2,2,0,0,1,208,178Zm-88-68A22,22,0,1,0,98,88,22,22,0,0,0,120,110Zm0-32a10,10,0,1,1-10,10A10,10,0,0,1,120,78Z"/></symbol>
+    <symbol id="iBank" viewBox="0 0 256 256" fill="currentColor"><path d="M24,102H50v68H32a6,6,0,0,0,0,12H224a6,6,0,0,0,0-12H206V102h26a6,6,0,0,0,3.14-11.11l-104-64a6,6,0,0,0-6.28,0l-104,64A6,6,0,0,0,24,102Zm38,0H98v68H62Zm84,0v68H110V102Zm48,68H158V102h36ZM128,39l82.8,51H45.2ZM246,208a6,6,0,0,1-6,6H16a6,6,0,0,1,0-12H240A6,6,0,0,1,246,208Z"/></symbol>
+    <symbol id="iWa" viewBox="0 0 256 256" fill="currentColor"><path d="M186.68,146.63l-32-16a6,6,0,0,0-6,.38L133,141.46A42.49,42.49,0,0,1,114.54,123L125,107.33a6,6,0,0,0,.38-6l-16-32A6,6,0,0,0,104,66a38,38,0,0,0-38,38,86.1,86.1,0,0,0,86,86,38,38,0,0,0,38-38A6,6,0,0,0,186.68,146.63ZM152,178a74.09,74.09,0,0,1-74-74,26,26,0,0,1,22.42-25.75l12.66,25.32-10.39,15.58a6,6,0,0,0-.54,5.63,54.43,54.43,0,0,0,29.07,29.07,6,6,0,0,0,5.63-.54l15.58-10.39,25.32,12.66A26,26,0,0,1,152,178ZM128,26A102,102,0,0,0,38.35,176.69L26.73,211.56a14,14,0,0,0,17.71,17.71l34.87-11.62A102,102,0,1,0,128,26Zm0,192a90,90,0,0,1-45.06-12.08,6.09,6.09,0,0,0-3-.81,6.2,6.2,0,0,0-1.9.31L40.65,217.88a2,2,0,0,1-2.53-2.53L50.58,178a6,6,0,0,0-.5-4.91A90,90,0,1,1,128,218Z"/></symbol>
+    <symbol id="iCopy" viewBox="0 0 256 256" fill="currentColor"><path d="M216,34H88a6,6,0,0,0-6,6V82H40a6,6,0,0,0-6,6V216a6,6,0,0,0,6,6H168a6,6,0,0,0,6-6V174h42a6,6,0,0,0,6-6V40A6,6,0,0,0,216,34ZM162,210H46V94H162Zm48-48H174V88a6,6,0,0,0-6-6H94V46H210Z"/></symbol>
+  </defs>
+</svg>
+<div class="ph"><img src="../../foto/galeri-11.webp"></div>
+<svg class="cl" style="top:-80px;left:-70px;width:330px" viewBox="0 0 300 300"><use href="#roses"/></svg>
+<svg class="cl" style="top:-70px;right:-80px;width:320px;transform:rotate(150deg)" viewBox="0 0 300 300"><use href="#roses"/></svg>
+<svg class="cl" style="bottom:-90px;left:-90px;width:330px;transform:rotate(-60deg);opacity:.85" viewBox="0 0 300 300"><use href="#roses"/></svg>
+<svg class="cl" style="bottom:-100px;right:-70px;width:340px;transform:rotate(80deg)" viewBox="0 0 300 300"><use href="#roses"/></svg>
+<div class="vig"></div>
+<div class="frame"></div>
+<div class="box">
+  <div class="caps">Undangan Resepsi Pernikahan</div>
+  <div class="names"><span class="n">FAKHRIY</span><span class="a">dan</span><span class="n">NISA</span></div>
+  <div class="caps date">Selasa, 19 Januari 2027</div>
+  <svg class="orn" viewBox="0 0 120 14"><use href="#orn"/></svg>
+  <p class="kepada">Kepada Yth.</p>
+  <span id="guest">Bapak/Ibu/Saudara/i</span>
+</div>
+</body></html>
